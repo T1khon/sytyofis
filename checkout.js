@@ -271,7 +271,9 @@ form.addEventListener('submit', async function (event) {
     renderComposition();
     renderSummary();
     setBusy(false);
-    showNotification('Заказ успешно оформлен! Мы скоро свяжемся с вами.');
+    showNotification(LOCAL_MODE
+      ? 'Заказ сохранён в этом браузере (режим без API-ключа). Посмотреть его можно на странице «Заказы».'
+      : 'Заказ успешно оформлен! Мы скоро свяжемся с вами.');
   } catch (error) {
     // ошибка: localStorage НЕ трогаем — человек сможет повторить отправку [ТЗ]
     setBusy(false);

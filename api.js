@@ -140,9 +140,56 @@ async function loadDishes() {
   return dishes;
 }
 
+
+/* ==========================================================================
+   ЛОКАЛЬНЫЙ РЕЖИМ (дополнительная функция лаб. 10)
+   Если в config.js не указан API_KEY, заказы не отправляются на сервер, а сохраняются
+   в localStorage этого браузера. Страница «Заказы» читает их оттуда и умеет
+   просматривать, изменять и удалять. Как только ключ появится — сайт сам перейдёт на сервер.
+   ========================================================================== */
+
+const LOCAL_MODE = API_KEY === '';
+const LOCAL_ORDERS_KEY = 'lunchLocalOrders';
+
+// Читает список локальных заказов (пустой массив, если ничего нет или данные повреждены)
+function readLocalOrders() {
+  try {
+    const list = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function writeLocalOrders(list) {
+  localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(list));
+}
+
+// Новый локальный заказ: добавляем номер и дату, как это сделал бы сервер
+function createLocalOrder(payload) {
+  const list = readLocalOrders();
+  const nextId = list.reduce(function (max, order) {
+    return Math.max(max, order.id);
+  }, 0) + 1;
+
+  const order = Object.assign({ delivery_time: null, comment: '' }, payload, {
+    id: nextId,
+    created_at: new Date().toISOString()
+  });
+
+  list.push(order);
+  writeLocalOrders(list);
+  return order;
+}
+
 // ★ Отправляет новый заказ на сервер [лаб. 8]: POST /labs/api/orders.
 //   Данные уходят в теле запроса в формате JSON, поэтому вручную: JSON.stringify + заголовок Content-Type [ТЗ]
 async function createOrder(payload) {
+  // локальный режим: без ключа сохраняем заказ в браузере
+  if (LOCAL_MODE) {
+    return createLocalOrder(payload);
+  }
+
   const response = await fetch(apiUrl('/labs/api/orders'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -188,11 +235,21 @@ async function ordersRequest(path, options) {
 
 // GET /labs/api/orders — все заказы текущего пользователя (определяется по api_key)
 function loadOrders() {
+  if (LOCAL_MODE) {
+    return Promise.resolve(readLocalOrders());
+  }
   return ordersRequest('/labs/api/orders');
 }
 
 // PUT /labs/api/orders/{id} — изменить заказ (отправляем только изменённые поля)
 function updateOrder(id, changes) {
+  if (LOCAL_MODE) {
+    const list = readLocalOrders().map(function (order) {
+      return order.id === id ? Object.assign({}, order, changes) : order;
+    });
+    writeLocalOrders(list);
+    return Promise.resolve({ id: id });
+  }
   return ordersRequest('/labs/api/orders/' + id, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -202,5 +259,11 @@ function updateOrder(id, changes) {
 
 // DELETE /labs/api/orders/{id} — удалить заказ
 function deleteOrder(id) {
+  if (LOCAL_MODE) {
+    writeLocalOrders(readLocalOrders().filter(function (order) {
+      return order.id !== id;
+    }));
+    return Promise.resolve({ id: id });
+  }
   return ordersRequest('/labs/api/orders/' + id, { method: 'DELETE' });
 }

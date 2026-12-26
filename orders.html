@@ -9,18 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="lunch.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="lunch.css?v=5">
 
   <!-- ★ ЛАБ. 9: скрипты страницы заказов. Порядок важен:
        config → notify → api → orders -->
-  <script src="config.js?v=4" defer></script>
-  <script src="storage.js?v=4" defer></script>
-  <script src="badge.js?v=4" defer></script>
-  <script src="notify.js?v=4" defer></script>
-  <script src="dishes.js?v=4" defer></script>
-  <script src="api.js?v=4" defer></script>
-  <script src="orders.js?v=4" defer></script>
+  <script src="config.js?v=5" defer></script>
+  <script src="storage.js?v=5" defer></script>
+  <script src="badge.js?v=5" defer></script>
+  <script src="notify.js?v=5" defer></script>
+  <script src="dishes.js?v=5" defer></script>
+  <script src="api.js?v=5" defer></script>
+  <script src="orders.js?v=5" defer></script>
 </head>
 <body>
 
@@ -40,6 +40,9 @@
   <main class="main orders-main">
     <section class="section">
       <h2 class="section-title">Ваши заказы</h2>
+
+      <!-- Подсказка локального режима (показывает orders.js, если не указан API-ключ) -->
+      <p class="hint" id="local-note" hidden>Режим без API-ключа: заказы хранятся только в этом браузере.</p>
 
       <!-- Сообщение, когда заказов нет или список не загрузился -->
       <p class="empty-order" id="orders-message" role="status">Загружаем заказы…</p>

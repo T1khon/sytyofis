@@ -11,6 +11,8 @@ const ordersBody = document.getElementById('orders-body');
 const ordersTable = document.getElementById('orders-table');
 const ordersMessage = document.getElementById('orders-message');
 
+document.getElementById('local-note').hidden = !LOCAL_MODE;   // подсказка про локальный режим
+
 let orders = [];   // заказы, пришедшие с сервера
 
 /* ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---------- */
