@@ -72,7 +72,15 @@ async function loadDishes() {
   let fromServer = [];
 
   try {
-    const response = await fetch(apiUrl('/labs/api/dishes'));
+    // ★ таймаут 6 секунд: если сервер «молчит», не ждём бесконечно, а показываем запасное меню
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, 6000);
+    let response;
+    try {
+      response = await fetch(apiUrl('/labs/api/dishes'), { signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
     if (!response.ok) {
       throw new Error('Сервер ответил с кодом ' + response.status);
     }
@@ -172,9 +180,23 @@ function createLocalOrder(payload) {
     return Math.max(max, order.id);
   }, 0) + 1;
 
+  // ★ Вместе с заказом запоминаем названия и цены блюд: список заказов покажет состав и стоимость,
+  //   даже если меню с сервера в этот момент не загрузилось
+  const items = [
+    ['soup_id', 'soup'], ['main_course_id', 'main'], ['salad_id', 'salad'],
+    ['drink_id', 'drink'], ['dessert_id', 'dessert']
+  ].map(function (pair) {
+    return dishes.find(function (dish) {
+      return payload[pair[0]] && dish.id === payload[pair[0]] && dish.category === pair[1];
+    });
+  }).filter(Boolean).map(function (dish) {
+    return { id: dish.id, category: dish.category, name: dish.name, price: dish.price };
+  });
+
   const order = Object.assign({ delivery_time: null, comment: '' }, payload, {
     id: nextId,
-    created_at: new Date().toISOString()
+    created_at: new Date().toISOString(),
+    local_items: items
   });
 
   list.push(order);

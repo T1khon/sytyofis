@@ -24,6 +24,11 @@ const FIELD_CATEGORY = { soup_id: 'soup', main_course_id: 'main', salad_id: 'sal
 
 // Блюда заказа (объекты) — только те, что есть в заказе и найдены среди блюд сервера
 function orderDishes(order) {
+  // локальный заказ хранит названия и цены блюд сам
+  if (Array.isArray(order.local_items) && order.local_items.length > 0) {
+    return order.local_items;
+  }
+
   return DISH_FIELDS
     .map(function (field) {
       return dishes.find(function (dish) {
@@ -412,10 +417,11 @@ async function refreshOrders() {
 }
 
 // Блюда нужны, чтобы по id показать названия и посчитать стоимость
-Promise.all([loadDishes(), refreshOrders()])
-  .then(renderOrders)   // после загрузки блюд перерисовываем (названия уже известны)
-  .catch(function (error) {
-    ordersMessage.hidden = false;
-    ordersMessage.textContent = 'Не удалось загрузить заказы.';
-    showNotification('Не удалось загрузить заказы: ' + error.message);
-  });
+// Заказы и блюда грузятся независимо: как только придут блюда — таблица перерисуется с названиями и ценами
+loadDishes().then(renderOrders);
+
+refreshOrders().catch(function (error) {
+  ordersMessage.hidden = false;
+  ordersMessage.textContent = 'Не удалось загрузить заказы.';
+  showNotification('Не удалось загрузить заказы: ' + error.message);
+});
