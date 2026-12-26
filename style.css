@@ -1,0 +1,225 @@
+/* ==========================================================================
+   style.css — ОБЩИЕ СТИЛИ (подключаются на ОБЕИХ страницах)
+   Содержание: 1) страница  2) шапка и меню  3) основной блок
+               4) таблица   5) футер         6) адаптивность (media)
+   ========================================================================== */
+
+/* [ТЗ лаб.1] box-sizing: border-box применяется ко ВСЕМ элементам (селектор *):
+   padding и border входят в заданную ширину и не «раздувают» блок */
+* {
+  box-sizing: border-box;
+}
+
+/* ★ ОТСТУП ПО БОКАМ. Фон шапки и футера — на всю ширину окна, а текст внутри
+   не шире ~1100px и по центру: на узком экране отступ 40px, на широком — растёт сам.
+   Формула: (ширина окна − 1020px) / 2, но не меньше 40px */
+:root {
+  --side: max(40px, calc((100% - 1020px) / 2));
+}
+
+/* ---------- 1. СТРАНИЦА ---------- */
+
+/* body — flex-колонка на всю высоту окна.
+   ★ ФУТЕР ВНИЗУ: min-height: 100vh + flex-колонка + у .main flex: 1,
+     тогда main занимает всё свободное место и футер прижат к низу окна */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;               /* минимум — вся высота окна */
+  margin: 0;                       /* ★ у body НЕТ max-width, поэтому шапка/футер тянутся на всю ширину окна */
+  padding: 0;
+  font-family: 'Lora', serif;      /* Google-шрифт; название с ПРОБЕЛОМ, не с «+»; serif — запасной */
+  font-size: 16px;
+  font-weight: 400;
+  color: #222222;
+  background-color: #f6f5f3;       /* светло-серый фон — белые карточки выделяются */
+}
+
+/* ---------- 2. ШАПКА И МЕНЮ ---------- */
+
+.header {
+  margin: 0;
+  padding: 24px var(--side) 16px;   /* бока = --side */
+  border-bottom: 1px solid #e2e0dc;
+}
+
+.title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* ★ МЕНЮ — флексбокс (по ТЗ): отступ между пунктами 15px + перенос на новую строку */
+.nav {
+  display: flex;
+  flex-wrap: wrap;                 /* [ТЗ] разрешить перенос флекс-элементов */
+  gap: 15px;                       /* [ТЗ] отступ между пунктами */
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;           /* убираем подчёркивание ссылки */
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  color: #222222;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;  /* место под линию — чтобы пункт не «прыгал» */
+  transition: color 0.2s, border-color 0.2s;  /* плавная смена цвета */
+}
+
+/* ★ :hover (наведение) и .active (текущая страница) — один и тот же акцентный цвет.
+   Класс active вручную ставится в HTML на ссылку текущей страницы */
+.nav-link:hover,
+.nav-link.active {
+  color: #1f8a4c;
+  border-bottom-color: #1f8a4c;
+}
+
+/* ---------- 3. ОСНОВНОЙ БЛОК ---------- */
+
+.main {
+  flex: 1;                         /* ★ растягивается на всё свободное место → футер внизу */
+  margin: 0;
+  padding: 20px var(--side) 60px;   /* бока = --side */
+}
+
+.section {
+  margin: 0 0 50px 0;              /* отступ только снизу — между секциями */
+  padding: 0;
+}
+
+.section-title {
+  margin: 0 0 20px 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333333;
+  line-height: 1.5;                /* межстрочный интервал — удобнее читать */
+}
+
+.list {
+  margin: 0;
+  padding: 0 0 0 20px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* Картинка в блоке «О нас» (ширина меняется в @media ниже) */
+.about-img {
+  width: 100%;                     /* по умолчанию на всю ширину блока */
+  height: 350px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  object-fit: cover;               /* обрезает по краям, но НЕ искажает пропорции */
+}
+
+/* ---------- 4. ТАБЛИЦА ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;       /* [ТЗ лаб.1] границы соседних ячеек сливаются в одну линию */
+  font-size: 16px;                 /* от этого размера «отсчитывается» уменьшение в @media */
+  background-color: #ffffff;
+}
+
+.table-cell {
+  padding: 12px 16px;              /* [ТЗ лаб.1] отступ внутри ячейки */
+  border: 1px solid #cccccc;       /* [ТЗ лаб.1] граница ячейки */
+  text-align: left;                /* [ТЗ лаб.1] выравнивание текста */
+}
+
+.table-head {
+  background-color: #ecebe8;
+  font-weight: 600;
+}
+
+/* «Зебра»: каждая чётная строка таблицы чуть темнее */
+.table-row:nth-child(even) {
+  background-color: #f6f5f3;
+}
+
+/* ---------- 5. ФУТЕР ---------- */
+
+.footer {
+  margin: 0;
+  padding: 30px var(--side);        /* бока = --side → чёрный фон на всю ширину */
+  background-color: black;         /* [ТЗ лаб.1] чёрный фон */
+  color: white;                    /* [ТЗ лаб.1] белый текст */
+}
+
+.footer-text {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.footer-link {
+  text-decoration: none;
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  color: #ffffff;                  /* на чёрном фоне ссылки белые */
+}
+
+.footer-link:hover {
+  color: #1f8a4c;                  /* при наведении — акцентный цвет */
+}
+
+/* ==========================================================================
+   6. АДАПТИВНОСТЬ (media queries). «max-width: 800px» = «экран 800px и уже».
+   Правила ниже перекрывают обычные, но только на узких экранах.
+   ========================================================================== */
+
+/* ---- ≤ 800px (планшет) ---- */
+@media (max-width: 800px) {
+  .nav {
+    justify-content: space-between;  /* [ТЗ] одинаковые промежутки между пунктами, без отступов по краям */
+  }
+
+  .about-img {
+    width: 500px;                    /* [ТЗ] картинка «О нас» — 500px (только главная) */
+  }
+}
+
+/* ---- ≤ 600px (большой телефон) ---- */
+@media (max-width: 600px) {
+  .title {
+    text-align: center;              /* [ТЗ] заголовок по центру */
+  }
+
+  .nav {
+    flex-direction: column;          /* [ТЗ] пункты меню друг под другом */
+    align-items: center;             /* [ТЗ] и по центру поперечной оси */
+  }
+
+  .nav-link {
+    font-size: 20px;                 /* [ТЗ] шрифт ссылок +4px (16 → 20) */
+  }
+
+  .about-img {
+    width: 100%;                     /* [ТЗ] картинка снова на всю ширину */
+  }
+
+  .table {
+    font-size: 14px;                 /* [ТЗ] шрифт таблицы −2px (16 → 14) */
+  }
+}
+
+/* ---- ≤ 400px (маленький телефон) ---- */
+@media (max-width: 400px) {
+  .table {
+    font-size: 12px;                 /* [ТЗ] ещё −2px (14 → 12) */
+  }
+
+  .table-cell {
+    padding: 8px 6px;                /* меньше отступы, чтобы таблица влезала без горизонтальной прокрутки */
+  }
+}

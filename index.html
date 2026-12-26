@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: страница подстраивается под ширину экрана устройства (нужно для адаптивности) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СытыйОфис — доставка бизнес-ланчей в Москве</title>
+
+  <!-- ★ ШРИФТ: Google Fonts, Lora (поддерживает кириллицу). В CSS он подключён строкой font-family: 'Lora', serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- ★ ПОДКЛЮЧЕНИЕ СТИЛЕЙ: style.css лежит в той же папке, что и этот файл -->
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <!-- ===== ШАПКА: заголовок h1 + меню nav ===== -->
+  <header class="header">
+    <h1 class="title">СытыйОфис</h1>
+    <nav class="nav">
+      <!-- ★ class="active" — текущая страница (в CSS подсвечена цветом акцента) -->
+      <a class="nav-link active" href="#about">О нас</a>
+      <!-- ★ ПЕРЕХОД на вторую страницу сайта (lunch.html лежит рядом) -->
+      <a class="nav-link" href="lunch.html">Собрать ланч</a>
+      <!-- заглушка: страницы «Заказы» пока нет, href="#" ведёт в начало страницы -->
+      <a class="nav-link" href="checkout.html">Оформить заказ</a>
+      <a class="nav-link" href="orders.html">Заказы</a>
+      <!-- ★ ЯКОРНАЯ ССЫЛКА: #contacts = элемент с id="contacts" (это футер внизу страницы) -->
+      <a class="nav-link" href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- ===== ОСНОВНОЙ БЛОК: три секции (о нас / преимущества / таблица) ===== -->
+  <main class="main">
+
+    <section class="section" id="about">
+      <h2 class="section-title">О нас</h2>
+      <!-- ★ ширина картинки меняется в style.css: 100% → 500px (≤800px) → 100% (≤600px) -->
+      <img class="about-img" src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&amp;fit=crop&amp;w=1200&amp;h=700&amp;q=70" alt="Бизнес-ланч от компании СытыйОфис">
+      <p class="text">СытыйОфис — сервис доставки домашних бизнес-ланчей для офисов и коворкингов Москвы. Каждое блюдо готовится в день заказа из свежих продуктов и приезжает к вам горячим, ровно к обеденному перерыву.</p>
+    </section>
+
+    <section class="section" id="advantages">
+      <h2 class="section-title">Почему выбирают СытыйОфис</h2>
+      <ul class="list">
+        <li>Готовим меню на неделю вперед — можно спланировать обеды заранее</li>
+        <li>Каждый ланч упакован в экологичную многоразовую тару без доплаты</li>
+        <li>Курьер приезжает в 15-минутный интервал, который вы выбираете сами</li>
+        <li>Для заказа от 5 комплектов — бесплатная доставка по всей Москве</li>
+      </ul>
+    </section>
+
+    <section class="section" id="top-dishes">
+      <h2 class="section-title">Топ-5 блюд недели</h2>
+      <!-- ★ ТАБЛИЦА: thead — заголовки (th), tbody — строки (tr) с ячейками (td); минимум 5 блюд -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="table-cell table-head">№</th>
+            <th class="table-cell table-head">Название</th>
+            <th class="table-cell table-head">Заказов за неделю</th>
+            <th class="table-cell table-head">Цена</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- class="table-row" нужен для «зебры» (чётные строки темнее) -->
+          <tr class="table-row">
+            <td class="table-cell">1</td>
+            <td class="table-cell">Паста по-домашнему</td>
+            <td class="table-cell">203</td>
+            <td class="table-cell">295₽</td>
+          </tr>
+          <tr class="table-row">
+            <td class="table-cell">2</td>
+            <td class="table-cell">Крем-суп из тыквы</td>
+            <td class="table-cell">178</td>
+            <td class="table-cell">210₽</td>
+          </tr>
+          <tr class="table-row">
+            <td class="table-cell">3</td>
+            <td class="table-cell">Филе лосося с томатной сальсой</td>
+            <td class="table-cell">156</td>
+            <td class="table-cell">420₽</td>
+          </tr>
+          <tr class="table-row">
+            <td class="table-cell">4</td>
+            <td class="table-cell">Макароны с сыром</td>
+            <td class="table-cell">134</td>
+            <td class="table-cell">240₽</td>
+          </tr>
+          <tr class="table-row">
+            <td class="table-cell">5</td>
+            <td class="table-cell">Морковный крем-суп</td>
+            <td class="table-cell">119</td>
+            <td class="table-cell">190₽</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- ===== ФУТЕР ===== -->
+  <!-- ★ id="contacts" — сюда ведёт ссылка «Контакты» из меню (href="#contacts") -->
+  <footer class="footer" id="contacts">
+    <p class="footer-text">Телефон: <a class="footer-link" href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+    <p class="footer-text">Email: <a class="footer-link" href="mailto:hello@sytyofis.ru">hello@sytyofis.ru</a></p>
+    <p class="footer-text">Адрес: г. Москва, Ленинградский проспект, д. 15</p>
+  </footer>
+
+  <script src="storage.js?v=4"></script>
+  <script src="badge.js?v=4"></script>
+</body>
+</html>

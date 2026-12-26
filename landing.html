@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- ★ viewport — без него Bootstrap не будет адаптироваться на телефонах -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СытыйОфис — бизнес-ланчи с доставкой в офис</title>
+  <meta name="description" content="СытыйОфис — доставка бизнес-ланчей по Москве: собирайте комбо из супа, горячего, салата, напитка и десерта.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- ★ ЛАБ. 10: подключаем Bootstrap 5 с CDN (интегрити-хэш не указываем, чтобы не ошибиться в нём) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Свои стили — совсем немного: только то, чего нет в Bootstrap [ТЗ разрешает минимум своего CSS] -->
+  <link rel="stylesheet" href="landing.css?v=4">
+</head>
+<body>
+
+  <!-- ===== ШАПКА: навбар Bootstrap. navbar-expand-md — на экранах ≥768px меню в строку, на телефоне прячется за «бургер» ===== -->
+  <nav class="navbar navbar-expand-md bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="landing.html">СытыйОфис</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+              aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#features">Преимущества</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cta">Заказать</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+          <li class="nav-item"><a class="nav-link" href="lunch.html">Собрать ланч</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 1. HERO [ТЗ]: название, описание, изображение. На телефоне колонки друг под другом (col-12), на компьютере — рядом (col-lg-6) ===== -->
+  <header class="hero py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-6">
+          <h1 class="display-4 fw-bold">Обед в офисе — без очередей и суеты</h1>
+          <p class="lead my-4">
+            СытыйОфис привозит бизнес-ланчи по Москве. Соберите комплексный обед
+            из супа, горячего, салата, напитка и десерта — мы приготовим и доставим
+            его к нужному времени.
+          </p>
+          <a class="btn btn-success btn-lg me-2 mb-2" href="lunch.html">Собрать ланч</a>
+          <a class="btn btn-outline-secondary btn-lg mb-2" href="#features">Почему мы</a>
+        </div>
+        <div class="col-12 col-lg-6">
+          <!-- img-fluid — картинка не шире своей колонки; rounded — скруглённые углы -->
+          <img class="img-fluid rounded-4 shadow hero-img"
+               src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&amp;fit=crop&amp;w=900&amp;h=650&amp;q=70"
+               alt="Запечённый лосось с томатной сальсой — одно из блюд ланча">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 2. ПРЕИМУЩЕСТВА [ТЗ]: сетка Bootstrap. На телефоне 1 карточка в ряд (row-cols-1), от 768px — 2, от 992px — 3 ===== -->
+  <section class="py-5 bg-white" id="features">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Чем мы удобны</h2>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="feature-icon" aria-hidden="true">🥗</div>
+            <h3 class="h5 mt-3">Комбо под ваш вкус</h3>
+            <p class="text-secondary mb-0">Пять готовых сочетаний блюд и десерт к любому. Фильтры по типу блюда — рыбное, мясное или вегетарианское.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="feature-icon" aria-hidden="true">⏰</div>
+            <h3 class="h5 mt-3">Доставка к нужному часу</h3>
+            <p class="text-secondary mb-0">Привезём как можно скорее или ровно к указанному времени — ежедневно с 7:00 до 23:00.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="feature-icon" aria-hidden="true">🍲</div>
+            <h3 class="h5 mt-3">Свежее и домашнее</h3>
+            <p class="text-secondary mb-0">Готовим в день заказа из свежих продуктов. Никаких полуфабрикатов и долгого хранения.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="feature-icon" aria-hidden="true">💳</div>
+            <h3 class="h5 mt-3">Понятные цены</h3>
+            <p class="text-secondary mb-0">Стоимость заказа видна на каждом шаге — итоговая сумма не меняется при оформлении.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="feature-icon" aria-hidden="true">🏢</div>
+            <h3 class="h5 mt-3">Для офисов и команд</h3>
+            <p class="text-secondary mb-0">Можно оформить несколько заказов подряд и потом посмотреть, изменить или отменить их на странице «Заказы».</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="feature-icon" aria-hidden="true">📍</div>
+            <h3 class="h5 mt-3">По всей Москве</h3>
+            <p class="text-secondary mb-0">Проверяем адрес по карте при оформлении, чтобы курьер точно нашёл ваш офис.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. ПРИЗЫВ К ДЕЙСТВИЮ [ТЗ]: ссылка на «Собрать ланч» ===== -->
+  <section class="py-5 cta text-center text-white" id="cta">
+    <div class="container">
+      <h2 class="fw-bold">Проголодались? Соберите ланч за минуту</h2>
+      <p class="lead mb-4">Выберите блюда, оформите заказ — остальное мы берём на себя.</p>
+      <a class="btn btn-light btn-lg px-5" href="lunch.html">Перейти к меню</a>
+    </div>
+  </section>
+
+  <!-- ===== 4. ОБРАТНАЯ СВЯЗЬ И КОНТАКТЫ [ТЗ]: слева форма, справа контакты; на телефоне друг под другом ===== -->
+  <section class="py-5 bg-white" id="contacts">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Остались вопросы?</h2>
+
+      <div class="row g-5">
+        <div class="col-12 col-md-7">
+          <!-- novalidate не ставим: браузер сам проверит required и тип email. needs-validation — наш класс для показа ошибок Bootstrap -->
+          <form id="feedback-form" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="fb-name">Имя</label>
+              <input class="form-control" type="text" id="fb-name" required placeholder="Как к вам обращаться">
+              <div class="invalid-feedback">Пожалуйста, укажите имя.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="fb-email">Email</label>
+              <input class="form-control" type="email" id="fb-email" required placeholder="name@example.com">
+              <div class="invalid-feedback">Введите корректный email.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="fb-message">Сообщение</label>
+              <textarea class="form-control" id="fb-message" rows="4" required placeholder="Ваш вопрос или пожелание"></textarea>
+              <div class="invalid-feedback">Напишите сообщение.</div>
+            </div>
+            <button class="btn btn-success" type="submit">Отправить</button>
+            <div class="alert alert-success mt-3 mb-0" id="feedback-ok" role="status" hidden>
+              Спасибо! Мы получили сообщение и скоро ответим.
+            </div>
+          </form>
+        </div>
+
+        <div class="col-12 col-md-5">
+          <h3 class="h5 fw-bold">Контакты</h3>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2">📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li class="mb-2">✉️ <a href="mailto:hello@sytyofis.ru">hello@sytyofis.ru</a></li>
+            <li class="mb-2">📍 г. Москва, Ленинградский проспект, д. 15</li>
+            <li class="mb-2">🕖 Ежедневно с 7:00 до 23:00</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-3 text-center text-secondary small">
+    © 2026 СытыйОфис. Бизнес-ланчи с доставкой по Москве.
+  </footer>
+
+  <!-- Скрипт Bootstrap нужен для работы «бургера» в навбаре -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="landing.js?v=4"></script>
+</body>
+</html>

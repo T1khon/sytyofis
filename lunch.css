@@ -1,0 +1,732 @@
+/* ==========================================================================
+   lunch.css — ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ТОЛЬКО ДЛЯ СТРАНИЦЫ «СОБРАТЬ ЛАНЧ»
+   Подключается ПОСЛЕ style.css (см. lunch.html), поэтому дополняет его.
+   Структура:  section > div.dishes > div.dish > (img, p, p, p, button)
+   ========================================================================== */
+
+/* ★ БЛОК С БЛЮДАМИ (section > div) — сетка CSS GRID [ТЗ] */
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* [ТЗ] 3 колонки, каждая 1fr (равные доли) */
+  gap: 10px;                              /* [ТЗ] отступ между ячейками сетки */
+  margin: 0;
+  padding: 0;
+}
+
+/* ★ КАРТОЧКА БЛЮДА (section > div > div) — FLEX [ТЗ]
+   Элементы внутри идут друг под другом (flex-direction: column) */
+.dish {
+  display: flex;
+  flex-direction: column;                 /* [ТЗ] вертикальное направление */
+  margin: 0;
+  padding: 30px 40px;                     /* [ТЗ] 30px сверху/снизу, 40px справа/слева */
+  border: 2px solid transparent;          /* прозрачная рамка заранее, чтобы карточка не «прыгала» при hover */
+  border-radius: 35px;                    /* [ТЗ] скругление */
+  background-color: white;                /* [ТЗ] белый фон */
+  cursor: pointer;                        /* [ТЗ] курсор-«рука» */
+  filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));  /* [ТЗ] тень (дословно из задания) */
+  transition: transform 0.2s, border-color 0.2s;            /* плавность hover-эффекта */
+}
+
+/* ★ HOVER КАРТОЧКИ [ТЗ]: сплошная рамка 2px цветом акцента (+ лёгкий подъём) */
+.dish:hover {
+  border-color: #1f8a4c;                  /* рамка уже есть (2px), меняем только цвет */
+  transform: translateY(-4px);            /* приподнять карточку на 4px */
+}
+
+/* ★ Блюдо добавлено в заказ (класс ставит script.js): рамка и кнопка цветом акцента */
+.dish-selected {
+  border-color: #1f8a4c;
+}
+
+.dish-selected .dish-button {
+  background-color: #1f8a4c;
+  color: #ffffff;
+}
+
+/* ★ ЛАБ. 5: ФИЛЬТРЫ — ряд кнопок над карточками категории */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px 0;
+}
+
+.filter-button {
+  padding: 6px 16px;
+  border: 1px solid #1f8a4c;
+  border-radius: 20px;
+  background-color: #ffffff;
+  font-family: 'Lora', serif;      /* кнопки сами шрифт не наследуют */
+  font-size: 14px;
+  color: #1f8a4c;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.filter-button:hover {
+  background-color: #e6f3ea;
+}
+
+/* ★ [ТЗ] у нажатой кнопки класс active — меняется стиль её отображения */
+.filter-button.active {
+  background-color: #1f8a4c;
+  color: #ffffff;
+}
+
+/* Картинка блюда [ТЗ]: на всю ширину карточки + скругление 35px */
+.dish-img {
+  width: 100%;
+  height: 220px;                          /* фиксированная высота — все картинки одного размера */
+  border-radius: 35px;
+  background-color: #ecebe8;              /* серый фон, пока фото загружается */
+  object-fit: cover;                      /* обрезать, а не растягивать */
+}
+
+/* Цена [ТЗ: увеличить шрифт] */
+.dish-price {
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f8a4c;
+}
+
+/* ★ НАЗВАНИЕ [ТЗ: увеличить шрифт] + ВЫРАВНИВАНИЕ КНОПОК:
+   flex-grow: 1 — название забирает всё свободное место карточки, поэтому
+   вес и кнопка «прижимаются» вниз и стоят на ОДНОМ уровне у всех карточек
+   в ряду, даже если одно название занимает две строки */
+.dish-name {
+  flex-grow: 1;
+  margin: 4px 0 0 0;
+  font-size: 18px;
+}
+
+/* Вес/объём [ТЗ: серый цвет текста] */
+.dish-weight {
+  margin: 12px 0 0 0;
+  color: #777777;
+}
+
+/* Кнопка «Добавить» [ТЗ] */
+.dish-button {
+  margin-top: 12px;                       /* [ТЗ] обязательный отступ сверху */
+  padding: 10px 30px;                     /* [ТЗ] 10px сверху/снизу, 30px по бокам */
+  border: none;                           /* убираем стандартную рамку кнопки */
+  border-radius: 10px;                    /* [ТЗ] скругление */
+  background-color: #f1eee9;              /* [ТЗ] цвет фона */
+  font-family: 'Lora', serif;             /* кнопки сами шрифт не наследуют — задаём вручную */
+  font-size: 14px;
+  color: #222222;
+  cursor: pointer;                        /* [ТЗ] курсор-«рука» */
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ★ КОНТЕКСТНЫЙ СЕЛЕКТОР [ТЗ]: «кнопка внутри карточки, на которую наведён курсор».
+   Благодаря пробелу между .dish:hover и .dish-button кнопка меняется,
+   когда мышь над ЛЮБОЙ частью карточки, а не только над самой кнопкой */
+.dish:hover .dish-button {
+  background-color: #1f8a4c;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ★ ЛАБ. 6: БЛОК «ДОСТУПНЫЕ ДЛЯ ЗАКАЗА КОМБО»
+   ========================================================================== */
+
+.combos-section .section-title {
+  text-align: center;
+}
+
+/* [ТЗ] блок с вариантами — GRID, 3 колонки на каждой строке */
+.combos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* [ТЗ] блок каждого варианта ланча — FLEX (блюда стоят в ряд) */
+.combo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 8px;
+  border-radius: 25px;
+  background-color: #ffffff;
+}
+
+/* [ТЗ] блок каждого блюда — FLEX, главная ось сверху вниз: значок, под ним подпись */
+.combo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 68px;
+}
+
+.combo-icon {
+  font-size: 42px;
+  line-height: 1.2;
+  transition: transform 0.3s;      /* плавное изменение при наведении */
+}
+
+/* ★ [ТЗ] при наведении на значок: transform с translateY (подъём) и scale (увеличение) */
+.combo-icon:hover {
+  transform: translateY(-8px) scale(1.25);
+}
+
+.combo-caption {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ★ [ТЗ] пояснение про десерт: ниже подписи, шрифт на 2 меньше (14 → 12) */
+.combo-note {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: #777777;
+}
+
+.combo-dessert {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ★ [ТЗ] УВЕДОМЛЕНИЕ. Его создаёт notify.js */
+.notification-overlay {
+  position: fixed;                 /* поверх страницы и НЕ двигается при прокрутке */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;                   /* выше всех остальных элементов */
+  display: flex;
+  align-items: center;             /* центр по вертикали */
+  justify-content: center;         /* центр по горизонтали */
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.notification {
+  width: 90%;
+  max-width: 420px;
+  padding: 36px 30px 30px;
+  border-radius: 25px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.notification-text {
+  margin: 0 0 24px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.notification-button {
+  padding: 10px 40px;
+  border: 1px solid #222222;
+  border-radius: 25px;
+  background-color: #ffffff;
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  color: #222222;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ★ [ТЗ] при наведении на «Окей» меняются цвет фона и текста */
+.notification-button:hover {
+  background-color: #1f8a4c;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ФОРМА ЗАКАЗА (лаб. 3)
+   ========================================================================== */
+
+/* Страница теперь: main (меню) → section.order (форма) → footer.
+   Растягиваться на свободное место должна форма (а не main), чтобы футер оставался
+   внизу окна, а форма не уезжала далеко от меню */
+.main {
+  flex: none;
+}
+
+.order {
+  flex: 1;
+  margin: 0;
+  padding: 0 40px 60px;
+}
+
+/* Заголовок «Сделать заказ» — по центру, как в макете.
+   Размер/цвет берутся от общего .section-title из style.css */
+.order-title {
+  text-align: center;
+}
+
+/* ★ ДВЕ КОЛОНКИ [ТЗ макета]: Grid из двух равных столбцов (заказ | данные).
+   Белая «карточка» в стиле остального сайта, по центру страницы */
+.order-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 50px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 35px;
+  background-color: white;
+  filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+}
+
+/* Заголовки блоков «Ваш заказ» / «Ваши данные» */
+.form-block-title {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* ★ ЛАБ. 4: БЛОК «ВАШ ЗАКАЗ» — выбранные блюда и стоимость (текст пишет script.js) */
+.summary {
+  margin: 0 0 24px 0;
+}
+
+.summary-item {
+  margin: 0 0 16px 0;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;              /* название категории жирным */
+  color: #111111;
+}
+
+.summary-value {
+  margin: 2px 0 0 0;
+  font-size: 16px;
+  color: #333333;
+}
+
+.summary-total {
+  margin: 2px 0 0 0;
+  font-size: 22px;               /* стоимость крупнее остального текста */
+  font-weight: 600;
+  color: #1f8a4c;
+}
+
+.summary-empty {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* Один «ряд» формы: подпись над полем */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 16px 0;
+}
+
+.label {
+  margin: 0 0 6px 0;
+  padding: 0;
+  font-size: 16px;
+  color: #222222;
+}
+
+/* ★ ПОЛЯ ВВОДА, СЕЛЕКТЫ, TEXTAREA [ТЗ макета: ширина и высота]
+   Один общий класс .control — у всех полей одинаковые размеры и вид */
+.control {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #bdbab5;
+  border-radius: 10px;
+  background-color: white;
+  font-family: 'Lora', serif;      /* поля сами шрифт не наследуют — задаём вручную */
+  font-size: 16px;
+  color: #222222;
+}
+
+/* Подсветка активного поля (когда в него кликнули) */
+.control:focus {
+  outline: none;
+  border-color: #1f8a4c;
+}
+
+.control-textarea {
+  height: 130px;
+  padding: 10px 12px;
+  resize: vertical;                /* менять размер можно только по высоте */
+}
+
+/* Строка «чекбокс/радио + подпись» в одну линию */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1f8a4c;           /* галочка/точка цветом акцента */
+}
+
+/* fieldset по умолчанию с рамкой — убираем, оставляем только группировку */
+.radio-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.radio-group .check {
+  margin-bottom: 10px;
+}
+
+/* Подсказки под полями (курсивом, серым) */
+.hint {
+  margin: 6px 0 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #777777;
+}
+
+/* ★ КНОПКИ «Сбросить» / «Отправить» [ТЗ макета: стилизация кнопок] — две равные в ряд */
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-button {
+  flex: 1;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #222222;
+  border-radius: 10px;
+  background-color: white;
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  color: #222222;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.form-button:hover {
+  border-color: #1f8a4c;
+  background-color: #1f8a4c;
+  color: #ffffff;
+}
+
+/* ★ Ошибка адреса и статус отправки (выводятся скриптом order.js).
+   Ошибка — тёмным жирным текстом с чёрной полосой слева, чтобы не добавлять второй цвет на сайт */
+.form-error {
+  margin: 6px 0 0 0;
+  padding-left: 10px;
+  border-left: 3px solid #111111;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.form-status {
+  margin: 12px 0 0 0;
+  min-height: 1.4em;             /* место под текст зарезервировано — форма не «прыгает» */
+  font-size: 14px;
+  color: #555555;
+}
+
+/* Кнопка во время отправки: бледная и не реагирует на наведение */
+.form-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-button:disabled:hover {
+  border-color: #222222;
+  background-color: white;
+  color: #222222;
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ страницы «Собрать ланч» (меню и шапка — в style.css)
+   ========================================================================== */
+
+/* ---- ≤ 800px: две колонки [ТЗ] ---- */
+@media (max-width: 800px) {
+  .dishes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .combos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* форма: колонки друг под другом */
+  .order-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- ≤ 600px: одна колонка, заголовки по центру [ТЗ] ---- */
+@media (max-width: 600px) {
+  .section-title {
+    text-align: center;
+  }
+
+  .dishes {
+    grid-template-columns: 1fr;
+  }
+
+  .combos {
+    grid-template-columns: 1fr;
+  }
+
+  .order-form {
+    padding: 30px 24px;
+  }
+}
+
+
+/* ==========================================================================
+   ЛАБ. 8: ПАНЕЛЬ ЗАКАЗА, ПУСТОЙ ЗАКАЗ
+   ========================================================================== */
+
+/* ★ [ТЗ] position: sticky — панель «прилипает» к нижнему краю окна, пока идёт прокрутка меню,
+   и встаёт на своё место в конце страницы. bottom: 0 — прилипаем к низу. */
+.order-panel {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background-color: #ffffff;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* атрибут hidden должен работать, несмотря на display: flex выше */
+.order-panel[hidden] {
+  display: none;
+}
+
+.order-panel-total {
+  margin: 0;
+  font-size: 18px;
+  color: #111111;
+}
+
+.order-panel-link {
+  padding: 10px 24px;
+  border-radius: 20px;
+  background-color: #1f8a4c;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ссылка «выключена», пока комбо не собрано */
+.order-panel-link.disabled {
+  background-color: #b5b5b5;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+/* Текст «Ничего не выбрано…» на странице оформления */
+.empty-order {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  color: #333333;
+}
+
+.empty-order-link {
+  color: #1f8a4c;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   ЛАБ. 9: ТАБЛИЦА ЗАКАЗОВ И МОДАЛЬНЫЕ ОКНА
+   ========================================================================== */
+
+.orders-main {
+  flex: 1;
+}
+
+/* обёртка позволяет прокручивать таблицу по горизонтали на узких экранах */
+.table-wrap {
+  overflow-x: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.orders-table th {
+  font-weight: 700;
+  color: #111111;
+}
+
+.cell-composition {
+  min-width: 220px;
+}
+
+.cell-actions {
+  white-space: nowrap;
+}
+
+.icon-button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background-color: #eeeeee;
+}
+
+/* затемнённая подложка окна */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 28px 24px;
+  border-radius: 24px;
+  background-color: #ffffff;
+}
+
+/* ★ крестик закрытия — в правом верхнем углу [ТЗ] */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 0 30px 16px 0;
+  font-size: 22px;
+}
+
+.modal-row {
+  margin: 0 0 8px 0;
+}
+
+.modal-subtitle {
+  font-weight: 700;
+}
+
+.modal-list {
+  margin: 0 0 8px 0;
+  padding-left: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .orders-table {
+    font-size: 14px;
+  }
+
+  .modal {
+    padding: 24px 18px 18px;
+  }
+}
+
+
+/* Подсказка в панели заказа: чего не хватает до комбо */
+.order-panel-hint {
+  margin: 0;
+  font-size: 14px;
+  color: #b3261e;
+}
+
+.order-panel-hint:empty {
+  display: none;
+}
+
+
+/* ==========================================================================
+   ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ (лаб. 10): счётчик в меню, поиск, пустая категория
+   ========================================================================== */
+
+/* Кружок с числом блюд рядом со ссылкой «Оформить заказ» */
+.nav-badge {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background-color: #1f8a4c;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Поле поиска над списком блюд */
+.search {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  margin: 0 0 24px 0;
+}
+
+/* Сообщение, когда в категории ничего не нашлось */
+.empty-category {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #666666;
+}

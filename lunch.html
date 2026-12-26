@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Собрать ланч — СытыйОфис</title>
+
+  <!-- ★ ШРИФТ: тот же Google-шрифт, что и на главной (по ТЗ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- ★ ДВА файла стилей. ПОРЯДОК ВАЖЕН: сначала общие (style.css), потом специфичные (lunch.css) -->
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="lunch.css?v=4">
+
+<!-- ★ ЛАБ. 8: порядок подключения важен (скрипты используют функции друг друга):
+       config.js — адрес API и ключ; storage.js — работа с localStorage; notify.js — уведомления;
+       combo.js — проверка состава заказа; api.js — запросы к серверу; cards.js — карточка блюда;
+       render.js — вывод меню и фильтры; script.js — логика страницы -->
+  <script src="config.js?v=4" defer></script>
+  <script src="storage.js?v=4" defer></script>
+  <script src="badge.js?v=4" defer></script>
+  <script src="notify.js?v=4" defer></script>
+  <script src="combo.js?v=4" defer></script>
+  <script src="dishes.js?v=4" defer></script>
+  <script src="api.js?v=4" defer></script>
+  <script src="cards.js?v=4" defer></script>
+  <script src="render.js?v=4" defer></script>
+  <script src="script.js?v=4" defer></script>
+</head>
+<body>
+
+  <!-- ===== ШАПКА (такая же, как на главной) ===== -->
+  <header class="header">
+    <h1 class="title">СытыйОфис</h1>
+    <nav class="nav">
+      <!-- ★ ПЕРЕХОД на главную страницу -->
+      <a class="nav-link" href="index.html">О нас</a>
+      <!-- ★ class="active" — мы сейчас на этой странице -->
+      <a class="nav-link active" href="lunch.html">Собрать ланч</a>
+      <a class="nav-link" href="checkout.html">Оформить заказ</a>
+      <a class="nav-link" href="orders.html">Заказы</a>
+      <!-- ★ якорь на футер этой же страницы (id="contacts" внизу) -->
+      <a class="nav-link" href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- ===== ОСНОВНОЙ БЛОК: 5 секций с блюдами (лаб. 5). Структура каждой: section > h2 + div.filters + div.dishes ===== -->
+  <main class="main">
+
+    <!-- ★ ЛАБ. 6: БЛОК «ДОСТУПНЫЕ ДЛЯ ЗАКАЗА КОМБО».
+         Структура [ТЗ]: заголовок → grid-контейнер (3 колонки) → div.combo (flex) → div.combo-item (flex, сверху вниз) → значок + подпись -->
+    <section class="section combos-section">
+      <h2 class="section-title">Доступные для заказа комбо</h2>
+      <div class="combos">
+          <!-- вариант 1 -->
+          <div class="combo">
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Суп">🍲</span>
+              <p class="combo-caption">Суп</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span>
+              <p class="combo-caption">Главное блюдо</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Салат">🥗</span>
+              <p class="combo-caption">Салат</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Напиток">🥤</span>
+              <p class="combo-caption">Напиток</p>
+            </div>
+          </div>
+          <!-- вариант 2 -->
+          <div class="combo">
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Суп">🍲</span>
+              <p class="combo-caption">Суп</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span>
+              <p class="combo-caption">Главное блюдо</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Напиток">🥤</span>
+              <p class="combo-caption">Напиток</p>
+            </div>
+          </div>
+          <!-- вариант 3 -->
+          <div class="combo">
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Суп">🍲</span>
+              <p class="combo-caption">Суп</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Салат">🥗</span>
+              <p class="combo-caption">Салат</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Напиток">🥤</span>
+              <p class="combo-caption">Напиток</p>
+            </div>
+          </div>
+          <!-- вариант 4 -->
+          <div class="combo">
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span>
+              <p class="combo-caption">Главное блюдо</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Салат">🥗</span>
+              <p class="combo-caption">Салат</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Напиток">🥤</span>
+              <p class="combo-caption">Напиток</p>
+            </div>
+          </div>
+          <!-- вариант 5 -->
+          <div class="combo">
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span>
+              <p class="combo-caption">Главное блюдо</p>
+            </div>
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Напиток">🥤</span>
+              <p class="combo-caption">Напиток</p>
+            </div>
+          </div>
+          <!-- ★ Десерт — отдельный блок: его можно добавить в ЛЮБОЙ комбо. Пояснение — под подписью, шрифт меньше на 2 -->
+          <div class="combo combo-dessert">
+            <div class="combo-item">
+              <span class="combo-icon" role="img" aria-label="Десерт">🍰</span>
+              <p class="combo-caption">Десерт</p>
+            </div>
+            <p class="combo-note">(можно добавить к любому комбо)</p>
+          </div>
+      </div>
+    </section>
+
+    <!-- ★ ЛАБ. 5: у каждой секции data-category — по нему скрипт понимает, в какой категории нажали кнопку.
+         Структура всех 5 секций одинаковая: h2 + блок фильтров (кнопки с data-kind) + пустой контейнер для карточек -->
+    <!-- ★ ДОП. ФУНКЦИЯ: поиск блюда по названию сразу во всех категориях -->
+    <div class="search">
+      <label class="label" for="dish-search">Найти блюдо</label>
+      <input class="control" type="search" id="dish-search" placeholder="Например: лосось или шоколад" autocomplete="off">
+    </div>
+
+    <section class="section" data-category="soup">
+      <h2 class="section-title">Выберите суп</h2>
+      <!-- ★ ФИЛЬТРЫ [ТЗ]: кнопки с data-kind. Значение data-kind совпадает со свойством kind у блюд, пришедших с сервера -->
+      <div class="filters">
+          <button class="filter-button" type="button" data-kind="fish">рыбный</button>
+          <button class="filter-button" type="button" data-kind="meat">мясной</button>
+          <button class="filter-button" type="button" data-kind="veg">вегетарианский</button>
+      </div>
+      <!-- контейнер ПУСТОЙ: карточки сюда добавляет render.js -->
+      <div class="dishes" id="soup-dishes"></div>
+    </section>
+
+    <section class="section" data-category="main">
+      <h2 class="section-title">Выберите главное блюдо</h2>
+      <!-- ★ ФИЛЬТРЫ [ТЗ]: кнопки с data-kind. Значение data-kind совпадает со свойством kind у блюд, пришедших с сервера -->
+      <div class="filters">
+          <button class="filter-button" type="button" data-kind="fish">рыбное</button>
+          <button class="filter-button" type="button" data-kind="meat">мясное</button>
+          <button class="filter-button" type="button" data-kind="veg">вегетарианское</button>
+      </div>
+      <!-- контейнер ПУСТОЙ: карточки сюда добавляет render.js -->
+      <div class="dishes" id="main-dishes"></div>
+    </section>
+
+    <section class="section" data-category="salad">
+      <h2 class="section-title">Выберите салат или стартер</h2>
+      <!-- ★ ФИЛЬТРЫ [ТЗ]: кнопки с data-kind. Значение data-kind совпадает со свойством kind у блюд, пришедших с сервера -->
+      <div class="filters">
+          <button class="filter-button" type="button" data-kind="fish">рыбный</button>
+          <button class="filter-button" type="button" data-kind="meat">мясной</button>
+          <button class="filter-button" type="button" data-kind="veg">вегетарианский</button>
+      </div>
+      <!-- контейнер ПУСТОЙ: карточки сюда добавляет render.js -->
+      <div class="dishes" id="salad-dishes"></div>
+    </section>
+
+    <section class="section" data-category="drink">
+      <h2 class="section-title">Выберите напиток</h2>
+      <!-- ★ ФИЛЬТРЫ [ТЗ]: кнопки с data-kind. Значение data-kind совпадает со свойством kind у блюд, пришедших с сервера -->
+      <div class="filters">
+          <button class="filter-button" type="button" data-kind="cold">холодный</button>
+          <button class="filter-button" type="button" data-kind="hot">горячий</button>
+      </div>
+      <!-- контейнер ПУСТОЙ: карточки сюда добавляет render.js -->
+      <div class="dishes" id="drink-dishes"></div>
+    </section>
+
+    <section class="section" data-category="dessert">
+      <h2 class="section-title">Выберите десерт</h2>
+      <!-- ★ ФИЛЬТРЫ [ТЗ]: кнопки с data-kind. Значение data-kind совпадает со свойством kind у блюд, пришедших с сервера -->
+      <div class="filters">
+          <button class="filter-button" type="button" data-kind="small">маленькая порция</button>
+          <button class="filter-button" type="button" data-kind="medium">средняя порция</button>
+          <button class="filter-button" type="button" data-kind="large">большая порция</button>
+      </div>
+      <!-- контейнер ПУСТОЙ: карточки сюда добавляет render.js -->
+      <div class="dishes" id="dessert-dishes"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПАНЕЛЬ ЗАКАЗА (лаб. 8) [ТЗ]: прилипает к нижнему краю окна (position: sticky в lunch.css).
+       Скрыта (hidden), пока не выбрано ни одного блюда. Ссылка неактивна, пока не собрано допустимое комбо ===== -->
+  <div class="order-panel" id="order-panel" hidden>
+    <p class="order-panel-total">Итого: <strong id="panel-total">0₽</strong></p>
+    <a class="order-panel-link" id="panel-link" href="checkout.html">Перейти к оформлению</a>
+    <!-- ★ подсказка: чего не хватает в заказе (пока комбо не собрано) -->
+    <p class="order-panel-hint" id="panel-hint"></p>
+  </div>
+
+  <!-- ===== ФУТЕР: id="contacts" — цель якорной ссылки из меню. Прижат к низу окна стилями body/main ===== -->
+  <footer class="footer" id="contacts">
+    <p class="footer-text">Телефон: <a class="footer-link" href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+    <p class="footer-text">Email: <a class="footer-link" href="mailto:hello@sytyofis.ru">hello@sytyofis.ru</a></p>
+    <p class="footer-text">Адрес: г. Москва, Ленинградский проспект, д. 15</p>
+  </footer>
+
+</body>
+</html>
